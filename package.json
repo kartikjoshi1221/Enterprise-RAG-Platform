@@ -1,0 +1,38 @@
+{
+  "name": "enterprise-rag-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fully working local microservices-based Enterprise RAG Platform demo",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:auth\" \"npm run dev:document\" \"npm run dev:ingestion\" \"npm run dev:embedding\" \"npm run dev:search\" \"npm run dev:chat\" \"npm run dev:gateway\"",
+    "dev:gateway": "tsx services/api-gateway/src/index.ts",
+    "dev:auth": "tsx services/auth-service/src/index.ts",
+    "dev:document": "tsx services/document-service/src/index.ts",
+    "dev:ingestion": "tsx services/ingestion-service/src/index.ts",
+    "dev:embedding": "tsx services/embedding-worker/src/index.ts",
+    "dev:search": "tsx services/search-service/src/index.ts",
+    "dev:chat": "tsx services/chat-service/src/index.ts",
+    "seed": "tsx scripts/seed.ts",
+    "clean": "node scripts/clean.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "morgan": "^1.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "uuid": "^11.0.5",
+    "form-data": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/morgan": "^1.9.9",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.5",
+    "@types/form-data": "^2.5.2"
+  }
+}

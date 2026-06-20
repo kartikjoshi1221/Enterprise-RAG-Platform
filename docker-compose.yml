@@ -1,0 +1,70 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+    command: npm run dev:gateway
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/app
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+    command: npm run dev:auth
+    ports:
+      - "4001:4001"
+    volumes:
+      - .:/app
+
+  document-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+    command: npm run dev:document
+    ports:
+      - "4002:4002"
+    volumes:
+      - .:/app
+
+  ingestion-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+    command: npm run dev:ingestion
+    ports:
+      - "4003:4003"
+    volumes:
+      - .:/app
+
+  embedding-worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+    command: npm run dev:embedding
+    ports:
+      - "4004:4004"
+    volumes:
+      - .:/app
+
+  search-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+    command: npm run dev:search
+    ports:
+      - "4005:4005"
+    volumes:
+      - .:/app
+
+  chat-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile
+    command: npm run dev:chat
+    ports:
+      - "4006:4006"
+    volumes:
+      - .:/app

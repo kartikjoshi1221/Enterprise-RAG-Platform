@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rag-platform-config
+data:
+  AUTH_SERVICE_URL: "http://auth-service"
+  DOCUMENT_SERVICE_URL: "http://document-service"
+  INGESTION_SERVICE_URL: "http://ingestion-service"
+  EMBEDDING_WORKER_URL: "http://embedding-worker"
+  SEARCH_SERVICE_URL: "http://search-service"
+  CHAT_SERVICE_URL: "http://chat-service"
